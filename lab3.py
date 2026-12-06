@@ -2,9 +2,14 @@
 
 import numpy as np
 import matplotlib.pyplot as plt
+
+epsilon = 1e-4
+lmd = -0.49 # constant for iterational method
 # ln(x)+x-2=0
 def myfunc(x):
     return np.log(x)+x-2
+def myIterFunc(x):
+    return lmd*np.log(x) + (lmd+1)*x - 2*lmd
 
 ## the following section is only for plot:
 #t = np.arange(0,3,0.1)
@@ -18,28 +23,26 @@ def myfunc(x):
 ## 
 a = 1
 b = 2
-epsilon = 0.0001
 
 def dividing():
-    delta = 0.0001
     a = 1
     b = 2
     c = (b+a)/2
     root = c
-    precision = abs(myfunc(root))
-    if(abs(myfunc(a))<delta):
+    #precision = abs(myfunc(root))
+    precision = abs(b-a)/2
+    if(abs(myfunc(a))<epsilon):
         return a
-    elif (abs(myfunc(b))<delta):
+    elif (abs(myfunc(b))<epsilon):
         return b
-    else:
-        if(abs(myfunc(c))<delta):
-            return c
 #
 # |----------|-------|-------|------->
 #            a       c       b       X
 #
-    while(precision>delta):
-        if(myfunc(b)>0 and myfunc(c)>0 or myfunc(b)<0 and myfunc(c)<0):
+    while(precision>epsilon):
+        if(myfunc(root) == 0):
+            return root
+        if(myfunc(a)>0 and myfunc(c)<0 or myfunc(a)<0 and myfunc(c)>0):
             # the root is in [a;c]
             b = c
             c = (b+a)/2
@@ -48,19 +51,21 @@ def dividing():
             a = c
             c = (b+a)/2
         root = c
-        precision = abs(myfunc(root))
+        #precision = abs(myfunc(root))
+        precision = abs(b-a)/2
     return root
 
 def iterational():
     # ln(x)+x-2 = 0
-    lmd = -1/2
+    q = 2*lmd + 1
+    fac = q*(1-q);
     x0 = 1.5
-    x1 = lmd*np.log(x0)+(lmd+1)*x0-2*lmd
-    precision = abs(x1-x0)
+    x1 = myIterFunc(x0)
+    precision = fac*abs(x1-x0)
     while (not precision<epsilon):
         x0 = x1
-        x1 = lmd*np.log(x0)+(lmd+1)*x0-2*lmd
-        precision = abs(x0-x1)
+        x1 = myIterFunc(x0)
+        precision = fac*abs(x0-x1)
     return x1
 
 def newton():

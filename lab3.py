@@ -29,29 +29,33 @@ def dividing():
     b = 2
     c = (b+a)/2
     root = c
-    #precision = abs(myfunc(root))
     precision = abs(b-a)/2
-    if(abs(myfunc(a))<epsilon):
-        return a
-    elif (abs(myfunc(b))<epsilon):
-        return b
 #
 # |----------|-------|-------|------->
 #            a       c       b       X
 #
-    while(precision>epsilon):
+    while(not precision<epsilon):
         if(myfunc(root) == 0):
             return root
-        if(myfunc(a)>0 and myfunc(c)<0 or myfunc(a)<0 and myfunc(c)>0):
-            # the root is in [a;c]
-            b = c
-            c = (b+a)/2
+        if(myfunc(c)>0):
+            if(myfunc(a)<0):
+                # the root is in [a;c]
+                b = c
+                c = (b+a)/2
+            else:
+                # the root is in [c;b]
+                a = c
+                c = (b+a)/2
         else:
-            # the root is in [c;b]
-            a = c
-            c = (b+a)/2
+            if(myfunc(a)>0):
+                # the root is in [a;c]
+                b = c
+                c = (b+a)/2
+            else:
+                # the root is in [c;b]
+                a = c
+                c = (b+a)/2
         root = c
-        #precision = abs(myfunc(root))
         precision = abs(b-a)/2
     return root
 
